@@ -1,0 +1,40 @@
+package org.example.hospitalmanagementsystem.controllers;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.example.hospitalmanagementsystem.Services.DepartmentService;
+import org.example.hospitalmanagementsystem.entities.Department;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/departments")
+@RequiredArgsConstructor
+public class DepartmentController {
+
+    private final DepartmentService departmentService;
+
+    @PostMapping
+    public Department createDepartment(@RequestBody @Valid Department department) {
+        return departmentService.createDepartment(department);
+    }
+
+    @GetMapping
+    public List<Department> getDepartments() {
+        return departmentService.getDepartments();
+    }
+
+    @GetMapping("/{id}")
+    public Department  getDepartmentById(@PathVariable Long id ){
+        return departmentService.getDepartmentById(id);
+    }
+
+    @PatchMapping("/{id}")
+    public Department updateDepartment(
+            @PathVariable Long id,
+            @RequestBody @Valid Department department) {
+
+        return departmentService.updateDepartment(department, id);
+    }
+}
