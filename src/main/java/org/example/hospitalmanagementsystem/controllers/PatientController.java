@@ -27,9 +27,16 @@ public class PatientController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<Patient>>> getAllPatients() {
+    public ResponseEntity<ApiResponse<List<Patient>>> getAllPatients(
+            @RequestParam(required = false) String firstName,
+            @RequestParam(required = false) String lastName,
+            @RequestParam(required = false) String gender,
+            @RequestParam(required = false) String bloodGroup,
+            @RequestParam(required = false) String address,
+            @RequestParam(required = false) String phone) {
 
-        List<Patient> patients = patientService.getAllPatients();
+        List<Patient> patients = patientService.getAllPatients(
+                firstName, lastName, gender, bloodGroup, address, phone);
 
         return ResponseEntity.ok(
                 new ApiResponse<>(true, "Patients fetched successfully", patients)

@@ -2,7 +2,9 @@ package org.example.hospitalmanagementsystem.Services;
 
 import lombok.RequiredArgsConstructor;
 import org.example.hospitalmanagementsystem.Repositories.PatientRepository;
+import org.example.hospitalmanagementsystem.Specifications.PatientSpecification;
 import org.example.hospitalmanagementsystem.entities.Patient;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,10 +19,11 @@ public class PatientService {
         return patientRepository.save(patient);
     }
 
-    //TO get all patients
-
-    public List<Patient> getAllPatients(){
-        return patientRepository.findAll();
+    public List<Patient> getAllPatients(String firstName, String lastName,
+            String gender, String bloodGroup, String address, String phone) {
+        Specification<Patient> spec = PatientSpecification.withFilters(
+                firstName, lastName, gender, bloodGroup, address, phone);
+        return patientRepository.findAll(spec);
     }
 
     //Find patient by id
