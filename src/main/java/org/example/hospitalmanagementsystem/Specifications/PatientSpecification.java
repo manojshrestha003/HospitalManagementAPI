@@ -9,22 +9,22 @@ import java.util.List;
 
 public class PatientSpecification {
     public static Specification<Patient> withFilters(
-            String firstName, String lastName, String gender,
-            String bloodGroup, String address, String phone
+            String search, String gender, String bloodGroup, String phone
     ){
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
 
-            if (firstName != null && !firstName.isBlank())
-                predicates.add(cb.equal(root.get("firstName"), firstName));
-            if (lastName != null && !lastName.isBlank())
-                predicates.add(cb.equal(root.get("lastName"), lastName));
+            if (search != null && !search.isBlank()) {
+                String pattern = "%" + search.toLowerCase() + "%";
+                Predicate firstNameMatch = cb.like(cb.lower(root.get("firstName")), pattern);
+                Predicate lastNameMatch = cb.like(cb.lower(root.get("lastName")), pattern);
+                Predicate addressMatch = cb.like(cb.lower(root.get("address")), pattern);
+                predicates.add(cb.or(firstNameMatch, lastNameMatch, addressMatch));
+            }
             if (gender != null && !gender.isBlank())
                 predicates.add(cb.equal(root.get("gender"), gender));
             if (bloodGroup != null && !bloodGroup.isBlank())
                 predicates.add(cb.equal(root.get("bloodGroup"), bloodGroup));
-            if (address != null && !address.isBlank())
-                predicates.add(cb.equal(root.get("address"), address));
             if (phone != null && !phone.isBlank())
                 predicates.add(cb.equal(root.get("phone"), phone));
 

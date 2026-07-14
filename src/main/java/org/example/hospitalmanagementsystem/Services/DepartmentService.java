@@ -4,8 +4,10 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.example.hospitalmanagementsystem.Repositories.DepartmentRepository;
+import org.example.hospitalmanagementsystem.Specifications.DepartmentSpecification;
 import org.example.hospitalmanagementsystem.entities.Department;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,8 +22,10 @@ public class DepartmentService {
        return  departmentRepository.save(department);
     }
 
-    public List<Department> getDepartments(){
-        return departmentRepository.findAll();
+    public List<Department> getDepartments(String search)
+    {
+        Specification<Department> spec = DepartmentSpecification.withFilters(search);
+        return departmentRepository.findAll(spec);
     }
 
     public Department getDepartmentById(Long id) {

@@ -2,6 +2,7 @@ package org.example.hospitalmanagementsystem.controllers;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.aspectj.apache.bcel.classfile.Module;
 import org.example.hospitalmanagementsystem.Services.DepartmentService;
 import org.example.hospitalmanagementsystem.entities.Department;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -23,8 +24,10 @@ public class DepartmentController {
     }
 
     @GetMapping
-    public List<Department> getDepartments() {
-        return departmentService.getDepartments();
+    public List<Department> getDepartments(
+            @RequestParam(required = false) String search
+    ) {
+        return departmentService.getDepartments(search);
     }
 
     @GetMapping("/{id}")

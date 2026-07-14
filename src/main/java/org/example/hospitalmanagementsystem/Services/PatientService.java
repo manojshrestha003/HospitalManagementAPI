@@ -19,10 +19,10 @@ public class PatientService {
         return patientRepository.save(patient);
     }
 
-    public List<Patient> getAllPatients(String firstName, String lastName,
-            String gender, String bloodGroup, String address, String phone) {
+    public List<Patient> getAllPatients(String search, String gender,
+            String bloodGroup, String phone) {
         Specification<Patient> spec = PatientSpecification.withFilters(
-                firstName, lastName, gender, bloodGroup, address, phone);
+                search, gender, bloodGroup, phone);
         return patientRepository.findAll(spec);
     }
 
